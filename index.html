@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>דף מלווה לסדנה – להישאר רלוונטיות בעולם העבודה החדש</title>
+
+  <style>
+    :root{
+      --dark-blue:#323B58;
+      --plum:#6F3857;
+      --mauve:#C08189;
+      --pink:#F4C1C0;
+      --teal:#F0E4E6;   /* שימוש עדין כרקע */
+      --line:#DAD7E0;
+      --paper:#ffffff;
+    }
+
+    *{ box-sizing:border-box; }
+    body{
+      margin:0;
+      background: linear-gradient(180deg, #fff 0%, var(--teal) 100%);
+      font-family: Calibri, "Heebo", "Assistant", Arial, sans-serif;
+      color: var(--dark-blue);
+    }
+
+    .toolbar{
+      position: sticky;
+      top:0;
+      z-index:10;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid #eee;
+      padding: 10px 16px;
+      display:flex;
+      gap:10px;
+      justify-content: flex-start;
+      align-items:center;
+    }
+
+    .btn{
+      border: 1px solid #e6e6e6;
+      background: #fff;
+      color: var(--dark-blue);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .btn.primary{
+      border-color: transparent;
+      background: var(--plum);
+      color:#fff;
+    }
+
+    .page{
+      max-width: 820px;
+      margin: 18px auto 40px;
+      padding: 0 14px;
+    }
+
+    .sheet{
+      background: var(--paper);
+      border: 1px solid #eee;
+      border-radius: 18px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+      padding: 26px 26px 22px;
+    }
+
+    h1{
+      margin:0 0 6px;
+      font-size: 22px;
+      color: var(--dark-blue);
+      letter-spacing: 0.2px;
+    }
+
+    .subtitle{
+      margin:0 0 18px;
+      color: var(--plum);
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .section{
+      margin-top: 18px;
+    }
+
+    .section-title{
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--plum);
+    }
+
+    .adizes{
+      display:grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .line-input{
+      width:100%;
+      border: none;
+      border-bottom: 2px solid var(--line);
+      padding: 10px 6px 8px;
+      font-size: 14px;
+      outline: none;
+      background: transparent;
+    }
+    .line-input:focus{
+      border-bottom-color: var(--mauve);
+    }
+
+    .numbered{
+      display:flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .row{
+      display:grid;
+      grid-template-columns: 36px 1fr;
+      gap: 10px;
+      align-items:end;
+    }
+    .num{
+      font-weight: 800;
+      color: var(--dark-blue);
+      text-align:left; /* מספרים יושבים טוב */
+      opacity:0.9;
+    }
+
+    .insights{
+      border: 1px solid #eee;
+      border-radius: 14px;
+      padding: 12px;
+      background: linear-gradient(180deg, #fff 0%, rgba(244,193,192,0.14) 100%);
+    }
+    .insights .line-input{
+      margin: 6px 0;
+    }
+
+    .footer-note{
+      margin-top: 14px;
+      font-size: 12px;
+      color: #6b6b6b;
+    }
+
+    /* Print */
+    @media print{
+      body{ background:#fff; }
+      .toolbar{ display:none; }
+      .page{ max-width: none; margin:0; padding:0; }
+      .sheet{
+        border:none;
+        box-shadow:none;
+        border-radius:0;
+        padding: 12mm 12mm 10mm;
+      }
+      .line-input{
+        border-bottom-color: #777;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="toolbar">
+    <button class="btn primary" onclick="window.print()">הדפסה / שמירה כ-PDF</button>
+    <button class="btn" onclick="resetForm()">ניקוי שדות</button>
+  </div>
+
+  <div class="page">
+    <div class="sheet">
+      <h1>להישאר רלוונטיות בעולם העבודה החדש</h1>
+      <div class="subtitle">דף מלווה לסדנה</div>
+
+      <div class="section">
+        <div class="section-title">הפרופיל שלי לפי אדיג׳ס</div>
+        <div class="adizes" aria-label="פרופיל אדיג'ס – 4 קווים">
+          <input class="line-input" type="text" />
+          <input class="line-input" type="text" />
+          <input class="line-input" type="text" />
+          <input class="line-input" type="text" />
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">הכישורים שלי</div>
+        <div class="numbered">
+          <div class="row"><div class="num">1.</div><input class="line-input" type="text"></div>
+          <div class="row"><div class="num">2.</div><input class="line-input" type="text"></div>
+          <div class="row"><div class="num">3.</div><input class="line-input" type="text"></div>
+          <div class="row"><div class="num">4.</div><input class="line-input" type="text"></div>
+          <div class="row"><div class="num">5.</div><input class="line-input" type="text"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">כישורים לפיתוח</div>
+        <div class="numbered">
+          <div class="row"><div class="num">1.</div><input class="line-input" type="text"></div>
+          <div class="row"><div class="num">2.</div><input class="line-input" type="text"></div>
+          <div class="row"><div class="num">3.</div><input class="line-input" type="text"></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">תובנות מרכזיות</div>
+        <div class="insights">
+          <input class="line-input" type="text" />
+          <input class="line-input" type="text" />
+          <input class="line-input" type="text" />
+          <input class="line-input" type="text" />
+          <input class="line-input" type="text" />
+          <input class="line-input" type="text" />
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-title">בחודש הקרוב אשקיע בלמידה של</div>
+        <input class="line-input" type="text" />
+        <input class="line-input" type="text" />
+      </div>
+
+      <div class="footer-note">טיפ: אפשר לשמור כ-PDF דרך הדפסה → “Save as PDF”.</div>
+    </div>
+  </div>
+
+  <script>
+    function resetForm(){
+      document.querySelectorAll('input').forEach(i => i.value = '');
+    }
+  </script>
+</body>
+</html>
